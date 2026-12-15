@@ -79,5 +79,39 @@ class TestDate(unittest.TestCase):
         self.assertEqual(Date(3, 5, 2024).to_day_first_string(), "05 March 2024")
 
 
+class TestDatePart2(unittest.TestCase):
+    """Verify operators, one-day changes, input and Part 1 compatibility."""
+
+    def test_positive_subtraction(self):
+        self.assertEqual(Date(4, 18, 2014) - Date(4, 10, 2014), 8)
+
+    def test_negative_subtraction(self):
+        self.assertEqual(Date(4, 10, 2014) - Date(4, 18, 2014), -8)
+
+    def test_equal_date_subtraction(self):
+        self.assertEqual(Date(4, 18, 2014) - Date(4, 18, 2014), 0)
+
+    def test_subtraction_across_months_and_years(self):
+        self.assertEqual(Date(5, 1, 2024) - Date(4, 30, 2024), 1)
+        self.assertEqual(Date(1, 1, 2025) - Date(12, 31, 2024), 1)
+        self.assertEqual(Date(2, 2, 2006) - Date(11, 10, 2003), 815)
+
+    def test_subtraction_across_leap_day(self):
+        self.assertEqual(Date(3, 1, 2024) - Date(2, 28, 2024), 2)
+        self.assertEqual(Date(3, 1, 2023) - Date(2, 28, 2023), 1)
+
+    def test_unsupported_subtraction_operands(self):
+        for other in (1, "4/18/2014", None, object()):
+            with self.subTest(other_type=type(other).__name__):
+                with self.assertRaises(TypeError):
+                    Date() - other
+
+    def test_subtraction_leaves_operands_unchanged(self):
+        first, second = Date(4, 18, 2014), Date(4, 10, 2014)
+        first - second
+        self.assertEqual(first.to_numeric_string(), "04/18/2014")
+        self.assertEqual(second.to_numeric_string(), "04/10/2014")
+
+
 if __name__ == "__main__":
     unittest.main()

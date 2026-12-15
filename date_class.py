@@ -1,7 +1,7 @@
 """Provide a calendar date with a month-first interface."""
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 
 
 class Date:
@@ -60,3 +60,9 @@ class Date:
     def to_day_first_string(self) -> str:
         """Return the date with the day first, as in 25 December 2021."""
         return self.__date.strftime("%d %B %Y")
+
+    def __sub__(self, other: object) -> int:
+        """Return the signed day difference, or NotImplemented for other types."""
+        if not isinstance(other, Date):
+            return NotImplemented
+        return (self.__date - other.__date).days
