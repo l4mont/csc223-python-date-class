@@ -1,6 +1,7 @@
 """Check the public interface of the CSC 223 Date wrapper."""
 
 import unittest
+from unittest.mock import patch
 
 from date_class import Date
 
@@ -155,6 +156,61 @@ class TestDatePart2(unittest.TestCase):
                 with self.assertRaises(OverflowError):
                     getattr(value, operation)()
                 self.assertEqual((value.month, value.day, value.year), parts)
+
+    def test_custom_string_formats(self):
+        for parts, expected in [((4, 18, 2018), "April 18, 2018"),
+                                ((3, 5, 2024), "March 05, 2024"),
+                                ((2, 29, 2024), "February 29, 2024"),
+                                ((1, 1, 2025), "January 01, 2025")]:
+            with self.subTest(parts=parts):
+                self.assertEqual(str(Date(*parts)), expected)
+
+    def test_string_conversion_does_not_print(self):
+        with patch("builtins.print") as mock_print:
+            text = str(Date(4, 18, 2018))
+        self.assertEqual(text, "April 18, 2018")
+        mock_print.assert_not_called()
+
+    @patch("builtins.input", side_effect=["4", "18", "2018"])
+    def test_from_input_creates_valid_date(self, mock_input):
+        value = Date.from_input()
+        self.assertEqual((value.month, value.day, value.year), (4, 18, 2018))
+        self.assertEqual([call.args[0] for call in mock_input.call_args_list],
+                         ["Month: ", "Day: ", "Year: "])
+
+    def test_from_input_creates_distinct_objects(self):
+        with patch("builtins.input", side_effect=["4", "18", "2018"] * 2):
+            first, second = Date.from_input(), Date.from_input()
+        self.assertIsNot(first, second)
+        self.assertEqual(str(first), str(second))
+
+    def test_from_input_rejects_nonnumeric_entries(self):
+        for entries in (["abc"], ["4", "abc"], ["4", "18", "abc"]):
+            with self.subTest(entries=entries):
+                with patch("builtins.input", side_effect=entries):
+                    with self.assertRaises(ValueError):
+                        Date.from_input()
+
+    def test_from_input_rejects_invalid_calendar_dates(self):
+        for entries in (["13", "1", "2024"], ["4", "31", "2024"],
+                        ["2", "29", "2023"]):
+            with self.subTest(entries=entries):
+                with patch("builtins.input", side_effect=entries):
+                    with self.assertRaises(ValueError):
+                        Date.from_input()
+
+    def test_from_input_uses_subclass(self):
+        class AppointmentDate(Date):
+            pass
+        with patch("builtins.input", side_effect=["2", "29", "2024"]):
+            value = AppointmentDate.from_input()
+        self.assertIsInstance(value, AppointmentDate)
+        self.assertEqual(value.to_numeric_string(), "02/29/2024")
+
+    def test_constructor_does_not_prompt(self):
+        with patch("builtins.input") as mock_input:
+            Date()
+        mock_input.assert_not_called()
 
 
 if __name__ == "__main__":
