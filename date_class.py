@@ -1,11 +1,15 @@
 """Provide a calendar date with a month-first interface."""
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 
 
 class Date:
-    """Wrap one valid date and expose its components as read-only properties."""
+    """Wrap one valid date with read-only components and complete replacement.
+
+    Support signed subtraction, in-place day changes, string output and input
+    construction while keeping calendar validation in datetime.date.
+    """
 
     def __init__(self, month: int = 1, day: int = 1, year: int = 1900) -> None:
         """Store month, day and year, raising ValueError for an invalid date."""
@@ -60,3 +64,35 @@ class Date:
     def to_day_first_string(self) -> str:
         """Return the date with the day first, as in 25 December 2021."""
         return self.__date.strftime("%d %B %Y")
+
+    def __sub__(self, other: object) -> int:
+        """Return the signed day difference, or NotImplemented for other types."""
+        if not isinstance(other, Date):
+            return NotImplemented
+        return (self.__date - other.__date).days
+
+    def increment(self) -> "Date":
+        """Advance this object by one day and return self; may raise OverflowError."""
+        self.__date += timedelta(days=1)
+        return self
+
+    def decrement(self) -> "Date":
+        """Move this object back one day and return self; may raise OverflowError."""
+        self.__date -= timedelta(days=1)
+        return self
+
+    def __str__(self) -> str:
+        """Return month-first text, such as April 18, 2018, without printing."""
+        return self.to_month_first_string()
+
+    @classmethod
+    def from_input(cls) -> "Date":
+        """Prompt for month, day and year and return a new instance of cls.
+
+        Convert each response to int. Nonnumeric responses and impossible
+        calendar dates raise ValueError so the caller can handle them.
+        """
+        month = int(input("Month: "))
+        day = int(input("Day: "))
+        year = int(input("Year: "))
+        return cls(month, day, year)

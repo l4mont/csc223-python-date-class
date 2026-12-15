@@ -1,0 +1,12 @@
+Date Class Part 2 verification - December 15, 2026
+Python 3.14.7; Microsoft Visual Studio 2026 Community.
+Part 1 baseline: 14 tests pass.
+Subtraction stage: 21 tests pass; published commit 957ba73.
+Day-change stage: 26 tests pass; published commit 2035abf.
+String/input stage: 34 tests pass; published commit 89b1665.
+Visual Studio Ctrl+F5, feature branch: Ran 34 tests in 0.390s; OK.
+python -m unittest test_date_class.py: Ran 34 tests in 0.020s; OK.
+python -m unittest discover: Ran 34 tests in 0.026s; OK.
+All 14 original TestDate methods are unchanged, verified by comparing their Python syntax trees with Part 1.
+The current Date instance retains exactly one private datetime.date attribute before and after mutation.
+Part 1 report files are unchanged.
