@@ -66,3 +66,13 @@ class Date:
         if not isinstance(other, Date):
             return NotImplemented
         return (self.__date - other.__date).days
+
+    def increment(self) -> "Date":
+        """Advance this object by one day and return self; may raise OverflowError."""
+        self.__date += timedelta(days=1)
+        return self
+
+    def decrement(self) -> "Date":
+        """Move this object back one day and return self; may raise OverflowError."""
+        self.__date -= timedelta(days=1)
+        return self

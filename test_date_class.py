@@ -112,6 +112,50 @@ class TestDatePart2(unittest.TestCase):
         self.assertEqual(first.to_numeric_string(), "04/18/2014")
         self.assertEqual(second.to_numeric_string(), "04/10/2014")
 
+    def test_increment_normal_day_and_identity(self):
+        value = Date(4, 18, 2018)
+        returned = value.increment()
+        self.assertIs(returned, value)
+        self.assertEqual((value.month, value.day, value.year), (4, 19, 2018))
+
+    def test_increment_boundaries(self):
+        cases = [((4, 30, 2024), (5, 1, 2024)),
+                 ((1, 31, 2024), (2, 1, 2024)),
+                 ((2, 28, 2023), (3, 1, 2023)),
+                 ((2, 28, 2024), (2, 29, 2024)),
+                 ((2, 29, 2024), (3, 1, 2024)),
+                 ((12, 31, 2024), (1, 1, 2025))]
+        for before, expected in cases:
+            with self.subTest(before=before):
+                value = Date(*before)
+                self.assertIs(value.increment(), value)
+                self.assertEqual((value.month, value.day, value.year), expected)
+
+    def test_decrement_normal_day_and_identity(self):
+        value = Date(4, 18, 2018)
+        self.assertIs(value.decrement(), value)
+        self.assertEqual((value.month, value.day, value.year), (4, 17, 2018))
+
+    def test_decrement_boundaries(self):
+        cases = [((5, 1, 2024), (4, 30, 2024)),
+                 ((3, 1, 2023), (2, 28, 2023)),
+                 ((3, 1, 2024), (2, 29, 2024)),
+                 ((1, 1, 2025), (12, 31, 2024))]
+        for before, expected in cases:
+            with self.subTest(before=before):
+                value = Date(*before)
+                self.assertIs(value.decrement(), value)
+                self.assertEqual((value.month, value.day, value.year), expected)
+
+    def test_calendar_limits_preserve_original_date(self):
+        for parts, operation in [((12, 31, 9999), "increment"),
+                                 ((1, 1, 1), "decrement")]:
+            with self.subTest(parts=parts):
+                value = Date(*parts)
+                with self.assertRaises(OverflowError):
+                    getattr(value, operation)()
+                self.assertEqual((value.month, value.day, value.year), parts)
+
 
 if __name__ == "__main__":
     unittest.main()
