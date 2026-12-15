@@ -27,3 +27,14 @@ class TestDate(unittest.TestCase):
         for name in ("month", "day", "year"):
             with self.subTest(name=name), self.assertRaises(AttributeError):
                 setattr(value, name, 2)
+
+    def test_valid_replacement(self):
+        value = Date(1, 31, 2023)
+        value.set_date(2, 29, 2024)
+        self.assertEqual((value.month, value.day, value.year), (2, 29, 2024))
+
+    def test_failed_replacement_preserves_date(self):
+        value = Date(1, 31, 2023)
+        with self.assertRaises(ValueError):
+            value.set_date(4, 31, 2024)
+        self.assertEqual((value.month, value.day, value.year), (1, 31, 2023))
