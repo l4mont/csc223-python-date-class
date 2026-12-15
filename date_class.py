@@ -1,5 +1,6 @@
 """Provide a calendar date with a month-first interface."""
 
+import calendar
 from datetime import date
 
 
@@ -29,3 +30,21 @@ class Date:
         """Replace all components or raise ValueError and keep the old date."""
         new_date = date(year, month, day)
         self.__date = new_date
+
+    def is_leap_year(self) -> bool:
+        """Return whether the stored year has a February 29."""
+        return self.is_year_leap(self.year)
+
+    @staticmethod
+    def is_year_leap(year: int) -> bool:
+        """Return whether the supplied year is a Gregorian leap year."""
+        return calendar.isleap(year)
+
+    def last_day(self) -> int:
+        """Return the last day number of the stored month."""
+        return self.last_day_of_month(self.month, self.year)
+
+    @staticmethod
+    def last_day_of_month(month: int, year: int) -> int:
+        """Return the month's length for year. Invalid months raise ValueError."""
+        return calendar.monthrange(year, month)[1]
