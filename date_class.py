@@ -24,3 +24,8 @@ class Date:
     def year(self) -> int:
         """Return the stored year from 1 through 9999."""
         return self.__date.year
+
+    def set_date(self, month: int, day: int, year: int) -> None:
+        """Replace all components or raise ValueError and keep the old date."""
+        new_date = date(year, month, day)
+        self.__date = new_date
