@@ -1,0 +1,20 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <ProjectGuid>{15BCADB3-B925-4612-A78E-490805D8E346}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>test_date_class.py</StartupFile>
+    <WorkingDirectory>.</WorkingDirectory>
+    <Name>PythonDateWrapper</Name>
+    <RootNamespace>PythonDateWrapper</RootNamespace>
+    <TestFramework>unittest</TestFramework>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' " />
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' " />
+  <ItemGroup>
+    <Compile Include="date_class.py" />
+    <Compile Include="test_date_class.py" />
+    <Content Include="README.md" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>
