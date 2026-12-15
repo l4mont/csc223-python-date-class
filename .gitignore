@@ -6,3 +6,8 @@ __pycache__/
 *.user
 ~$*
 .env
+UpgradeLog.htm
+_UpgradeReport_Files/
+TestResults/
+*.sln
+*.slnx

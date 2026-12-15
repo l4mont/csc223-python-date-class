@@ -1,0 +1,18 @@
+Date Class Part 1 submission checklist
+[Verified] Required class, constructor, one private datetime.date, read-only properties, atomic replacement, calendar methods and three formats.
+[Verified] All 14 tests pass through Visual Studio Ctrl+F5 and both required unittest commands.
+[Verified] Original report prompts, headings, table, notes and section layout retained; answer slots completed.
+[Verified] Report name and metadata use Emory Bruington.
+[Verified] Original eight Git commits preserved; meaningful verification/report corrections added separately.
+[Verified] GitHub repository exists and is public.
+[Pending] Push all local commits and verify remote file hashes before relying on GitHub for submission.
+[User review] Personal reflection answers.
+[Submit] Completed PDF and verified populated GitHub URL according to course instructions.
+Nothing has been submitted to the college.
+
+Rubric audit
+Planning and Reporting (25): all requested report sections and 16 feature rows completed; original template retained. Personal reflections require student review. Expected 23-25 subject to instructor evaluation.
+Implementation (25): all Part 1 required methods and invariant verified; no Part 2 features. Expected 24-25.
+Testing (25): 14 tests with boundary subtests and failed-change state checks; actual Visual Studio and command-line results verified. Expected 24-25.
+GitHub Organization and Commit Log (25): eight development commits retained and exclusions checked. Full credit cannot be assessed until the push and remote match are verified.
+A final overall grade estimate is withheld while publication is incomplete; a grade is not guaranteed.

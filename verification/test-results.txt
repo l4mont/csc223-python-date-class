@@ -1,0 +1,9 @@
+Date Class Part 1 verification, December 15, 2026
+Python 3.14.7; Microsoft Visual Studio 2026 Community.
+Project: PythonDateWrapper.pyproj; startup: test_date_class.py.
+Visual Studio Ctrl+F5: Ran 14 tests in 0.069s; OK.
+Command line, same Python interpreter:
+python -m unittest test_date_class.py: Ran 14 tests in 0.030s; OK.
+python -m unittest discover: Ran 14 tests in 0.008s; OK.
+Test Explorer discovered 14 tests; an additional run was started, but its completed result was not verified.
+Historical snapshots were independently checked without modifying the current implementation: 549d39e ran six tests with two AttributeError errors for missing set_date; 0106c75 ran six tests, OK. These were rechecks of committed versions, not claims about an original recorded test run.
