@@ -65,3 +65,19 @@ class TestDate(unittest.TestCase):
         for month in (0, 13):
             with self.subTest(month=month), self.assertRaises(ValueError):
                 Date.last_day_of_month(month, 2024)
+
+    def test_numeric_format(self):
+        self.assertEqual(Date(12, 25, 2021).to_numeric_string(), "12/25/2021")
+        self.assertEqual(Date(3, 5, 2024).to_numeric_string(), "03/05/2024")
+
+    def test_month_first_format(self):
+        self.assertEqual(Date(12, 25, 2021).to_month_first_string(), "December 25, 2021")
+        self.assertEqual(Date(3, 5, 2024).to_month_first_string(), "March 05, 2024")
+
+    def test_day_first_format(self):
+        self.assertEqual(Date(12, 25, 2021).to_day_first_string(), "25 December 2021")
+        self.assertEqual(Date(3, 5, 2024).to_day_first_string(), "05 March 2024")
+
+
+if __name__ == "__main__":
+    unittest.main()

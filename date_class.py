@@ -48,3 +48,15 @@ class Date:
     def last_day_of_month(month: int, year: int) -> int:
         """Return the month's length for year. Invalid months raise ValueError."""
         return calendar.monthrange(year, month)[1]
+
+    def to_numeric_string(self) -> str:
+        """Return the stored date as MM/DD/YYYY."""
+        return self.__date.strftime("%m/%d/%Y")
+
+    def to_month_first_string(self) -> str:
+        """Return the date with the month name first, as in December 25, 2021."""
+        return self.__date.strftime("%B %d, %Y")
+
+    def to_day_first_string(self) -> str:
+        """Return the date with the day first, as in 25 December 2021."""
+        return self.__date.strftime("%d %B %Y")
